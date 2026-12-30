@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Vanishing Store</title>
-<meta name="claude:search" content="Toko top up game, voucher, pulsa, dan token PLN dengan pemesanan lewat WhatsApp. Pembeli memilih produk, mengisi ID, nominal, dan pembayaran, lalu pesanan terkirim ke WhatsApp penjual. Ada flash sale, cek transaksi, artikel, kalkulator MLBB, dan daftar harga. Tampilannya gelap dengan matahari senja dan garis titik hilang. Nama lain: website top up game, game top-up storefront.">
+<meta name="claude:search" content="Toko top up game, voucher, pulsa, dan token PLN dengan pemesanan lewat WhatsApp. Pembeli memilih produk, mengisi ID, nominal, dan pembayaran, lalu pesanan terkirim ke WhatsApp penjual. Ada flash sale, cek transaksi, artikel, dan kalkulator MLBB. Tampilannya gelap dengan matahari senja dan garis titik hilang. Nama lain: website top up game, game top-up storefront.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
@@ -46,7 +46,7 @@ input:not([type=radio]),select,textarea{width:100%;min-height:48px;background:va
 </style>
 <header class="top"><div class="in">
   <a class="logo" href="#beranda"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ff7aa5" d="M1 4h10l9 20 9-20h10L20 39z"/><path fill="#ffc27a" d="M12.500 4h5L20 10l2.500-6h5L20 21z"/><circle cx="20" cy="31" r="2.600" fill="#12142b"/></svg><span data-toko>Vanishing Store</span></a>
-  <nav aria-label="Menu utama" id="nav"><a href="#beranda">Top up</a><a href="#cek-transaksi">Cek transaksi</a><a href="#artikel">Artikel</a><a href="#kalkulator">Kalkulator MLBB</a><a href="#reseller">Reseller</a></nav>
+  <nav aria-label="Menu utama" id="nav"><a href="#beranda">Top up</a><a href="#cek-transaksi">Cek transaksi</a><a href="#artikel">Artikel</a><a href="#kalkulator">Kalkulator MLBB</a></nav>
   <div class="cari"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.500 16.500L21 21"/></svg><input type="search" id="cari" placeholder="Cari game" aria-label="Cari game atau voucher" autocomplete="off"><div class="hasil" id="hasil" hidden></div></div>
 </div></header>
 
@@ -230,7 +230,6 @@ input:not([type=radio]),select,textarea{width:100%;min-height:48px;background:va
 .kal{max-width:620px}.kal form{display:grid;gap:16px;margin-top:18px}.cep{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}.cep button{border:0;border-radius:8px;background:var(--p2);min-height:44px;min-width:52px;padding:0 12px;font-weight:600}.cep button:hover{background:var(--line)}
 .out{margin-top:20px;border-top:1px solid var(--line);padding-top:18px}.out strong{display:block;font-size:clamp(30px,5vw,42px);line-height:1.1;color:var(--ice);font-stretch:115%}.out p{color:var(--soft);margin:8px 0 16px}
 @media(min-width:800px){.kal{max-width:none;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:44px}.kal>h2,.kal>p{grid-column:1/-1}.out{margin-top:18px;border:0;background:var(--p2);border-radius:12px;padding:26px}}
-.hg{width:100%;border-collapse:collapse;margin-top:16px}.hg th{text-align:left;color:var(--soft);font-weight:600;padding:8px 10px 8px 0}.hg td{border-top:1px solid var(--line);padding:11px 10px 11px 0}.hg td:last-child,.hg th:last-child{text-align:right;padding-right:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 </style>
 <div data-v="cek-transaksi" class="in hal" hidden><div class="dua">
   <div><h1>Cek transaksi</h1><p class="sub">Masukkan nomor pesanan untuk melihat rinciannya, lalu tanyakan statusnya langsung ke admin.</p></div>
@@ -243,10 +242,6 @@ input:not([type=radio]),select,textarea{width:100%;min-height:48px;background:va
 <div data-v="kalkulator" class="in hal" hidden><h1>Kalkulator MLBB</h1><p class="sub">Hitung perkiraan sebelum membeli Diamonds.</p>
   <div class="tabs" id="ktab" role="group" aria-label="Jenis kalkulator"><button type="button" data-k="wr">Win rate</button><button type="button" data-k="mw">Magic Wheel</button><button type="button" data-k="zo">Zodiac</button></div>
   <div class="box kal"><h2 id="kj"></h2><p class="sub" id="ks2"></p><form id="kf"></form><div class="out" id="ko" role="status"></div></div></div>
-
-<div data-v="reseller" class="in hal" hidden><div class="dua"><div><h1>Jual lagi dengan harga reseller</h1><p class="sub">Punya pelanggan sendiri? Ceritakan produk dan perkiraan jumlah pesananmu. Harga reseller dibahas langsung dengan admin.</p>
-  <a class="btn" style="margin-top:20px" data-wa="Halo, saya mau bertanya soal harga reseller." target="_blank" rel="noopener">Tanya harga reseller</a></div>
-  <div class="box"><h2>Daftar harga</h2><label for="hgp" class="lb" style="margin-top:14px">Produk</label><select id="hgp"></select><table class="hg"><thead><tr><th>Item</th><th>Harga</th></tr></thead><tbody id="hgt"></tbody></table></div></div></div>
 
 <div data-v="syarat" class="in hal" hidden><div class="isi"><h1>Cara pesan, syarat, dan privasi</h1>
   <h2>Cara pesan</h2><ol><li>Pilih game atau voucher.</li><li>Isi ID, nominal, dan pembayaran. Tombol pesan baru aktif setelah semuanya terisi.</li><li>ID game dicek dulu. Pastikan nickname yang muncul memang akunmu.</li><li>Kirim pesan yang sudah terisi di WhatsApp.</li><li>Admin mengecek pesanan dan mengirim tujuan pembayaran.</li><li>Setelah pembayaran diterima, admin memproses pesanan dan memberi kabar di chat yang sama.</li></ol>
@@ -261,7 +256,7 @@ input:not([type=radio]),select,textarea{width:100%;min-height:48px;background:va
 </style>
 <footer class="foot"><div class="in">
   <div><a class="logo" href="#beranda"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#ff7aa5" d="M1 4h10l9 20 9-20h10L20 39z"/><path fill="#ffc27a" d="M12.500 4h5L20 10l2.500-6h5L20 21z"/></svg><span data-toko>Vanishing Store</span></a><p>Nama game dan voucher adalah milik penerbitnya masing-masing. Toko ini berdiri sendiri dan bukan bagian dari penerbit game.</p></div>
-  <div><h2>Peta situs</h2><ul><li><a href="#beranda">Top up</a></li><li><a href="#cek-transaksi">Cek transaksi</a></li><li><a href="#kalkulator">Kalkulator MLBB</a></li><li><a href="#reseller">Daftar harga dan reseller</a></li></ul></div>
+  <div><h2>Peta situs</h2><ul><li><a href="#beranda">Top up</a></li><li><a href="#cek-transaksi">Cek transaksi</a></li><li><a href="#kalkulator">Kalkulator MLBB</a></li><li><a href="#artikel">Artikel</a></li></ul></div>
   <div><h2>Bantuan</h2><ul><li><a data-wa="Halo, saya butuh bantuan." target="_blank" rel="noopener">WhatsApp admin</a></li><li><a href="#syarat">Cara pesan</a></li><li><a href="#syarat">Syarat dan privasi</a></li></ul><p id="kontak"></p></div>
 </div></footer>
 <a class="wa" data-wa="Halo, saya mau bertanya." target="_blank" rel="noopener" aria-label="Chat admin di WhatsApp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.400-4.200A8 8 0 1 1 8.600 19z"/><path d="M8.500 10.500h7M8.500 13.500h4.500"/></svg></a>

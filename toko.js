@@ -23,12 +23,13 @@ const BAYAR = [
 
 // Selesai otomatis pada waktu "sampai", lalu harga kembali ke harga di katalog.js.
 // "item" harus sama persis dengan nama item di katalog.js.
+// Item hanya tampil kalau harganya lebih murah dari harga di katalog.js.
 const FLASH = {
   sampai: '2027-01-03T23:59:00+07:00',
   isi: [
-    {game: 'ff', item: '100 Diamonds', harga: 12520},
-    {game: 'ff', item: '210 Diamonds', harga: 27479},
-    {game: 'ml', item: '148 Diamonds (134 + 14 bonus)', harga: 44163}
+    {game: 'ff', item: '100 Diamonds', harga: 13146},
+    {game: 'ff', item: '210 Diamonds', harga: 28853},
+    {game: 'ml', item: '148 Diamonds (134 + 14 bonus)', harga: 46372}
   ]
 };
 

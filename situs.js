@@ -22,7 +22,8 @@ for (const g of KATALOG) {
   });
 }
 const cariGame = id => KATALOG.find(g => g.id === id);
-const kilat = (g, x) => kilatAktif() ? FLASH.isi.find(f => f.game === g.id && f.item === x.nama) : null;
+// hanya berlaku kalau lebih murah dari harga biasa di katalog.js
+const kilat = (g, x) => kilatAktif() ? FLASH.isi.find(f => f.game === g.id && f.item === x.nama && f.harga < x.dasar) : null;
 const harga = (g, x) => kilat(g, x)?.harga ?? x.dasar;
 const METODE = BAYAR.flatMap(b => b.isi.map(m => ({...m, grup: b.grup, penuh: b.grup === 'Transfer bank' ? 'Transfer ' + m.nama : m.nama})));
 
@@ -34,7 +35,7 @@ const ARTIKEL = [
 ];
 
 /* ---------- keadaan ---------- */
-let s = {g: KATALOG[0].id, ids: {}, i: -1, q: 1, p: -1, nama: '', cat: '', promo: '', no: '', kirim: false, tab: 'Games', semua: false, k: 'wr', kv: {}, hg: 'ml'};
+let s = {g: KATALOG[0].id, ids: {}, i: -1, q: 1, p: -1, nama: '', cat: '', promo: '', no: '', kirim: false, tab: 'Games', semua: false, k: 'wr', kv: {}};
 const game = () => cariGame(s.g), idku = () => s.ids[s.g] ??= {};
 const kodeBaru = () => { const d = new Date(); return `${TOKO.kode}-${dua(d.getDate())}${dua(d.getMonth() + 1)}-${1000 + Math.floor(Math.random() * 9000)}` };
 const total = () => s.i < 0 ? 0 : harga(game(), game().isi[s.i]) * s.q + (s.p < 0 ? 0 : METODE[s.p].biaya);
@@ -85,9 +86,9 @@ function gambarKatalog() {
 }
 let nyala = null;
 function gambarKilat() {
-  const on = kilatAktif() && FLASH.isi.length > 0;
+  const ada = FLASH.isi.filter(f => { const g = cariGame(f.game), x = g?.isi.find(y => y.nama === f.item); return x && kilat(g, x) }), on = ada.length > 0;
   $('kilat').hidden = !on;
-  if (on) $('ks').innerHTML = FLASH.isi.map(f => {
+  if (on) $('ks').innerHTML = ada.map(f => {
     const g = cariGame(f.game), i = g ? g.isi.findIndex(x => x.nama === f.item) : -1;
     return i < 0 ? '' : `<a href="#topup-${g.id}" data-kilat="${i}">${gambar(g)}<span><b>${esc(f.item)}</b><small>${esc(g.nama)}</small><br><s>${rp(g.isi[i].dasar)}</s><strong>${rp(f.harga)}</strong></span></a>`;
   }).join('');
@@ -219,7 +220,6 @@ function gambarKal() {
   $('kf').innerHTML = k.f.map(([id, l, d, , , c]) => `<div><label class="lb" for="q-${id}">${l}</label><input id="q-${id}" inputmode="decimal" autocomplete="off" value="${esc(s.kv[s.k + id] ?? d)}">${c ? `<div class="cep">${c.map(n => `<button type="button" data-q="${id}" data-n="${n}">${n}${id === 't' ? '%' : ''}</button>`).join('')}</div>` : ''}</div>`).join('');
   hitung();
 }
-function gambarHarga() { const g = cariGame(s.hg); $('hgp').value = s.hg; $('hgt').innerHTML = g.isi.length ? g.isi.map(x => `<tr><td>${esc(x.nama)}</td><td>${rp(harga(g, x))}</td></tr>`).join('') : '<tr><td colspan="2">Sedang kosong.</td></tr>' }
 
 /* ---------- pindah halaman ---------- */
 function rute(awal) {
@@ -249,9 +249,8 @@ function mulai(d) {
   $$('[data-art]').forEach(e => e.innerHTML = ARTIKEL.map(a => `<a href="#artikel-${a.id}">${gambar(a)}<div><h3>${a.judul}</h3><p>${a.ringkas}</p></div></a>`).join(''));
   $('ulasan').hidden = !ULASAN.length; $('ul').innerHTML = ULASAN.map(u => `<div class="box"><span>${'★'.repeat(u.bintang)}</span><p>${esc(u.isi)}</p><p class="ket">${esc(u.nama)}, ${esc(u.game)}</p></div>`).join('');
   let n = -1; $('byr').innerHTML = BAYAR.map(b => `<h3 class="gr">${esc(b.grup)}</h3><div class="byr">${b.isi.map(m => { n++; return `<label class="op"><input type="radio" name="pay" value="${n}" ${n === s.p ? 'checked' : ''}><span><b>${esc(m.nama)}</b>${m.biaya ? `<em>+${rp(m.biaya)}</em>` : ''}</span></label>` }).join('')}</div>`).join('');
-  $('hgp').innerHTML = KATALOG.map(g => `<option value="${g.id}">${esc(g.nama)}</option>`).join('');
   $('nama').value = s.nama; $('cat').value = s.cat; $('promo').value = s.promo;
-  gambarKatalog(); gambarKilat(); gambarForm(); gambarRingkas(); gambarKal(); gambarHarga(); status(); detik(); rute(true);
+  gambarKatalog(); gambarKilat(); gambarForm(); gambarRingkas(); gambarKal(); status(); detik(); rute(true);
   setInterval(detik, 1000); setInterval(status, 60000);
 }
 
@@ -290,7 +289,6 @@ $('ktab').onclick = e => { if (e.target.dataset.k) { s.k = e.target.dataset.k; g
 $('kf').oninput = e => { s.kv[s.k + e.target.id.slice(2)] = e.target.value; hitung() };
 $('kf').onclick = e => { const b = e.target.closest('[data-q]'); if (b) { $('q-' + b.dataset.q).value = b.dataset.n; s.kv[s.k + b.dataset.q] = b.dataset.n; hitung() } };
 $('kf').onsubmit = e => e.preventDefault();
-$('hgp').onchange = e => { s.hg = e.target.value; gambarHarga() };
 const sl = $('slides'), geser = a => sl.scrollTo({left: a < 0 ? 0 : sl.scrollWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
 $('sb').onclick = () => geser(-1); $('sn').onclick = () => geser(1);
 sl.onkeydown = e => { if (e.key === 'ArrowRight') geser(1); if (e.key === 'ArrowLeft') geser(-1) };
