@@ -27,9 +27,9 @@ const BAYAR = [
 const FLASH = {
   sampai: '2027-01-03T23:59:00+07:00',
   isi: [
-    {game: 'ff', item: '100 Diamonds', harga: 13146},
-    {game: 'ff', item: '210 Diamonds', harga: 28853},
-    {game: 'ml', item: '148 Diamonds (134 + 14 bonus)', harga: 46372}
+    {game: 'ff', item: '100 Diamonds', harga: 12770},
+    {game: 'ff', item: '210 Diamonds', harga: 28029},
+    {game: 'ml', item: '148 Diamonds (134 + 14 bonus)', harga: 45046}
   ]
 };
 
