@@ -163,7 +163,7 @@ const cekIni = () => s.cek?.kunci === kunciId() ? s.cek : null;
 async function tanyaServer() {
   try {
     const r = await fetch(TOKO.cekId, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({game: s.g, isian: idku()}), signal: AbortSignal.timeout?.(20000)});
-    const d = await r.json(); return ['ada', 'tidak_ada', 'tidak_didukung'].includes(d.status) ? d : {status: 'gangguan'};
+    const d = await r.json(); return ['ada', 'tidak_ada', 'beda_region', 'tidak_didukung'].includes(d.status) ? d : {status: 'gangguan'};
   } catch { return {status: 'gangguan'} }
 }
 async function bukaCek(ulang) {
@@ -174,8 +174,8 @@ async function bukaCek(ulang) {
   isiDialog('cek');
   const lama = cekIni()?.nama || '', kunci = kunciId(), h = await tanyaServer();
   if (no !== giliran || !$('dlg').open) return;
-  const manual = h.status !== 'ada' && h.status !== 'tidak_ada';
-  s.cek = {kunci, status: manual ? 'manual' : h.status, nama: h.status === 'ada' ? h.nama : manual ? lama : '', label: 'Nickname'};
+  const manual = !['ada', 'tidak_ada', 'beda_region'].includes(h.status);
+  s.cek = {kunci, status: manual ? 'manual' : h.status, nama: h.nama || (manual ? lama : ''), region: h.region, label: 'Nickname'};
   isiDialog(s.cek.status);
 }
 function isiDialog(t) {
@@ -186,6 +186,7 @@ function isiDialog(t) {
     cek: `<h2 id="dlg-j">Mengecek ID</h2><p>Mencari akun ${esc(g.nama)} dengan ID ${akun}.</p><div class="jalan"></div>`,
     ada: () => `<h2 id="dlg-j">Apakah ini akunmu?</h2><div class="akun"><strong>${esc(c.nama)}</strong><span>${akun}</span></div>${rinci}<div class="aksi">${lanjut('Benar, lanjut ke WhatsApp')}${ubahId}</div>`,
     tidak_ada: `<h2 id="dlg-j">ID tidak ditemukan</h2><div class="akun x"><strong>${akun}</strong><span>${esc(g.nama)}</span></div><p style="margin:0 0 20px">Akun dengan ID ini tidak ada. Periksa lagi ${g.kol.map(k => esc(k.label)).join(' dan ')}, lalu pesan ulang.</p><div class="aksi"><button type="button" class="btn" data-tutup>Perbaiki ID</button><button type="button" class="btn alt" data-ulang>Cek sekali lagi</button></div>`,
+    beda_region: () => { const z = {ID: 'ml', MY: 'mlmy', PH: 'mlph'}[c.region]; return `<h2 id="dlg-j">Region akunnya berbeda</h2><div class="akun x"><strong>${esc(c.nama)}</strong><span>${akun}, region ${esc(c.region)}</span></div><p style="margin:0 0 20px">Produk ini khusus ${esc(g.oleh.replace('Region', 'region'))}, jadi tidak bisa masuk ke akun ini.</p><div class="aksi">${z ? `<a class="btn" href="#topup-${z}" data-pindah="${z}">Buka ${esc(cariGame(z).nama)}</a>` : `<a class="btn" target="_blank" rel="noopener" href="${esc(wa(`Halo ${TOKO.nama}, akun Mobile Legends saya region ${c.region}. Apakah bisa top up?`))}">Tanya admin</a>`}${ubahId}</div>` },
     manual: () => `<h2 id="dlg-j">${c.label === 'Nickname' ? 'Apa nickname akunmu?' : 'Atas nama siapa meterannya?'}</h2><p>ID ${akun} belum bisa dicek otomatis. Tulis namanya supaya admin bisa mencocokkan sebelum kamu membayar.</p><label for="nick">${esc(c.label)}</label><input id="nick" maxlength="40" autocomplete="off" value="${esc(c.nama)}"><div style="height:18px"></div>${rinci}<div class="aksi">${lanjut('Lanjut ke WhatsApp', c.nama.trim().length > 1)}${ubahId}</div>`,
     nomor: () => `<h2 id="dlg-j">Nomornya sudah benar?</h2><div class="akun"><strong>${akun}</strong><span>${esc(g.kol[0].label)}</span></div>${rinci}<div class="aksi">${lanjut('Benar, lanjut ke WhatsApp')}<button type="button" class="btn alt" data-tutup>Ubah nomor</button></div>`
   }[t];
@@ -268,6 +269,7 @@ $$('[data-pesan]').forEach(a => a.onclick = klikPesan);
 $('dlg').onclick = e => {
   if (e.target === $('dlg') || e.target.closest('[data-tutup]')) { $('dlg').close(); if (e.target !== $('dlg')) { $('l-id').scrollIntoView({block: 'start'}); $('l-id').querySelector('input,select')?.focus({preventScroll: true}) } }
   else if (e.target.closest('[data-ulang]')) bukaCek(true);
+  else if (e.target.closest('[data-pindah]')) { s.ids[e.target.closest('[data-pindah]').dataset.pindah] = {...idku()}; $('dlg').close() }
   else if (e.target.closest('#lanjut')) { if ($('lanjut').hasAttribute('href')) catat(); else { e.preventDefault(); $('nick')?.focus() } }
 };
 $('dlg').oninput = e => { if (e.target.id !== 'nick') return; s.cek.nama = e.target.value.trim(); const l = $('lanjut'), siap = s.cek.nama.length > 1; if (siap) { l.href = wa(pesan()); l.removeAttribute('aria-disabled') } else { l.removeAttribute('href'); l.setAttribute('aria-disabled', 'true') } };
